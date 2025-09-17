@@ -1,0 +1,188 @@
+{
+  "users": {
+    "students": [
+      {
+        "id": "S001",
+        "name": "Alex Chen",
+        "email": "alex.chen@vit.ac.in",
+        "year": "3rd Year",
+        "department": "Computer Science",
+        "achievements": [
+          {
+            "id": "A001",
+            "title": "Hackathon Winner - Samsung Prism 2024",
+            "type": "Competition",
+            "date": "2024-08-15",
+            "status": "verified",
+            "skills": ["AI/ML", "React.js", "Problem Solving"],
+            "verifiedBy": "Dr. Sarah Johnson"
+          },
+          {
+            "id": "A002",
+            "title": "Research Paper Published - IEEE Conference",
+            "type": "Research",
+            "date": "2024-07-20",
+            "status": "pending",
+            "skills": ["Research", "Data Science", "Technical Writing"]
+          }
+        ],
+        "gpa": 8.7,
+        "skills": ["JavaScript", "Python", "Machine Learning", "React", "Node.js"]
+      },
+      {
+        "id": "S002",
+        "name": "Priya Sharma",
+        "email": "priya.sharma@vit.ac.in",
+        "year": "2nd Year",
+        "department": "Electronics and Communication",
+        "achievements": [
+          {
+            "id": "A003",
+            "title": "Internship at Qualcomm - Embedded Systems",
+            "type": "Internship",
+            "date": "2024-06-01",
+            "status": "verified",
+            "skills": ["C++", "VHDL", "Embedded Systems"],
+            "verifiedBy": "Dr. Arvind Kumar"
+          },
+          {
+            "id": "A004",
+            "title": "Robotics Club National Winner",
+            "type": "Competition",
+            "date": "2024-04-11",
+            "status": "verified",
+            "skills": ["Robotics", "AI", "Electronics"],
+            "verifiedBy": "Dr. Arvind Kumar"
+          }
+        ],
+        "gpa": 9.1,
+        "skills": ["C++", "Verilog", "Robotics", "Signal Processing"]
+      },
+      {
+        "id": "S003",
+        "name": "Ravi Patel",
+        "email": "ravi.patel@vit.ac.in",
+        "year": "4th Year",
+        "department": "Mechanical Engineering",
+        "achievements": [
+          {
+            "id": "A005",
+            "title": "SAE BAJA India - Best Design Award",
+            "type": "Competition",
+            "date": "2024-02-18",
+            "status": "verified",
+            "skills": ["CAD", "SolidWorks", "Team Leadership"],
+            "verifiedBy": "Dr. Neha Reddy"
+          },
+          {
+            "id": "A006",
+            "title": "Internship at Tata Motors",
+            "type": "Internship",
+            "date": "2024-05-01",
+            "status": "pending",
+            "skills": ["Automotive Engineering", "Research", "Prototyping"]
+          }
+        ],
+        "gpa": 8.3,
+        "skills": ["SolidWorks", "MATLAB", "Thermodynamics"]
+      },
+      {
+        "id": "S004",
+        "name": "Sneha Iyer",
+        "email": "sneha.iyer@vit.ac.in",
+        "year": "1st Year",
+        "department": "Information Technology",
+        "achievements": [
+          {
+            "id": "A007",
+            "title": "Smart India Hackathon Finalist",
+            "type": "Competition",
+            "date": "2024-09-10",
+            "status": "verified",
+            "skills": ["Python", "Flask", "API Development"],
+            "verifiedBy": "Prof. Michael Brown"
+          }
+        ],
+        "gpa": 9.5,
+        "skills": ["Python", "HTML", "CSS", "Flask", "Databases"]
+      }
+    ],
+    "faculty": [
+      {
+        "id": "F001",
+        "name": "Dr. Sarah Johnson",
+        "email": "sarah.johnson@vit.ac.in",
+        "department": "Computer Science",
+        "advisingStudents": ["S001", "S004"]
+      },
+      {
+        "id": "F002",
+        "name": "Dr. Arvind Kumar",
+        "email": "arvind.kumar@vit.ac.in",
+        "department": "Electronics and Communication",
+        "advisingStudents": ["S002"]
+      },
+      {
+        "id": "F003",
+        "name": "Dr. Neha Reddy",
+        "email": "neha.reddy@vit.ac.in",
+        "department": "Mechanical Engineering",
+        "advisingStudents": ["S003"]
+      }
+    ],
+    "admins": [
+      {
+        "id": "A001",
+        "name": "Prof. Michael Brown",
+        "email": "michael.brown@vit.ac.in",
+        "role": "Academic Director"
+      },
+      {
+        "id": "A002",
+        "name": "Dr. Kavita Menon",
+        "email": "kavita.menon@vit.ac.in",
+        "role": "Dean of Research"
+      }
+    ]
+  },
+  "analytics": {
+    "totalStudents": 1247,
+    "totalAchievements": 3891,
+    "pendingVerifications": 45,
+    "skillDistribution": {
+      "Programming": 35,
+      "Research": 22,
+      "Leadership": 18,
+      "Design": 15,
+      "Analytics": 10,
+      "Robotics": 8,
+      "AI/ML": 25
+    },
+    "monthlyTrends": [
+      {"month": "Jan", "achievements": 287},
+      {"month": "Feb", "achievements": 312},
+      {"month": "Mar", "achievements": 298},
+      {"month": "Apr", "achievements": 334},
+      {"month": "May", "achievements": 367},
+      {"month": "Jun", "achievements": 421},
+      {"month": "Jul", "achievements": 389}
+    ]
+  },
+  "aiResponses": {
+    "student": [
+      "Based on your Robotics achievements, consider joining interdisciplinary research projects.",
+      "Your GPA is consistently high; apply for international exchange programs.",
+      "To diversify skills, work on open-source contributions in your field."
+    ],
+    "faculty": [
+      "Student Priya Sharma shows rapid skill growth in robotics; recommend mentorship opportunities.",
+      "Ravi Patel has pending internship verification - follow up with industry mentor.",
+      "Sneha Iyer demonstrates exceptional early-year performance - consider fast-track research involvement."
+    ],
+    "admin": [
+      "Mechanical department’s achievement growth is 45% this year - allocate additional lab funding.",
+      "ECE students show strong participation in national competitions - highlight in annual report.",
+      "New AI/ML lab proposals should align with observed student interest trends."
+    ]
+  }
+}

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Compass - AI-Powered Student Credentialing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-card card">
+                <div class="card__body">
+                    <div class="login-header">
+                        <h1>Academic Compass</h1>
+                        <p>AI-Powered Student Credentialing Platform</p>
+                    </div>
+                    
+                    <div class="role-selection">
+                        <h3>Select Your Role</h3>
+                        <div class="role-buttons">
+                            <button class="btn btn--outline role-btn" data-role="student" type="button">
+                                <span class="role-icon">👨‍🎓</span>
+                                <span>Student</span>
+                            </button>
+                            <button class="btn btn--outline role-btn" data-role="faculty" type="button">
+                                <span class="role-icon">👨‍🏫</span>
+                                <span>Faculty</span>
+                            </button>
+                            <button class="btn btn--outline role-btn" data-role="admin" type="button">
+                                <span class="role-icon">👨‍💼</span>
+                                <span>Administrator</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="login-form" id="loginFormContainer">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="password">Password</label>
+                                <input type="password" id="password" class="form-control" placeholder="Enter password or leave blank">
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                        </form>
+                        <p class="login-hint">Hint: You can use any password or leave it blank</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="page">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h2>Academic Compass</h2>
+                <span class="user-role">Student Portal</span>
+            </div>
+            <div class="navbar-user">
+                <span class="user-name">Alex Chen</span>
+                <button class="btn btn--sm btn--outline" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link active" data-section="student-overview">📊 Dashboard</a>
+                    <a href="#" class="nav-link" data-section="student-achievements">🏆 Achievements</a>
+                    <a href="#" class="nav-link" data-section="student-profile">👤 Profile</a>
+                    <a href="#" class="nav-link" data-section="student-portfolio">📄 Portfolio</a>
+                    <a href="#" class="nav-link" data-section="ai-assistant">🤖 AI Assistant</a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <!-- Student Overview -->
+                <div id="student-overview" class="content-section active">
+                    <div class="section-header">
+                        <h2>Welcome back, Alex!</h2>
+                        <p>Here's your academic progress overview</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Total Achievements</div>
+                                <div class="stat-trend">+3 this month</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">8.7</div>
+                                <div class="stat-label">Current GPA</div>
+                                <div class="stat-trend">↑ 0.2 from last sem</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">Pending Verification</div>
+                                <div class="stat-trend">Awaiting review</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Skill Categories</div>
+                                <div class="stat-trend">Strong profile</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item card">
+                                <div class="card__body">
+                                    <div class="activity-content">
+                                        <div class="activity-title">Hackathon Winner - Samsung Prism 2024</div>
+                                        <div class="activity-meta">
+                                            <span class="status status--success">Verified</span>
+                                            <span class="activity-date">Aug 15, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="activity-item card">
+                                <div class="card__body">
+                                    <div class="activity-content">
+                                        <div class="activity-title">Research Paper Published - IEEE Conference</div>
+                                        <div class="activity-meta">
+                                            <span class="status status--warning">Pending</span>
+                                            <span class="activity-date">Jul 20, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Achievements -->
+                <div id="student-achievements" class="content-section">
+                    <div class="section-header">
+                        <h2>Achievements</h2>
+                        <button class="btn btn--primary" onclick="showAddAchievement()">+ Add Achievement</button>
+                    </div>
+
+                    <div class="achievements-list">
+                        <div class="achievement-item card">
+                            <div class="card__body">
+                                <div class="achievement-header">
+                                    <h4>Hackathon Winner - Samsung Prism 2024</h4>
+                                    <span class="status status--success">Verified</span>
+                                </div>
+                                <div class="achievement-details">
+                                    <p><strong>Category:</strong> Competition</p>
+                                    <p><strong>Date:</strong> August 15, 2024</p>
+                                    <p><strong>Skills:</strong> AI/ML, React.js, Problem Solving</p>
+                                    <p><strong>Verified by:</strong> Dr. Sarah Johnson</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-item card">
+                            <div class="card__body">
+                                <div class="achievement-header">
+                                    <h4>Research Paper Published - IEEE Conference</h4>
+                                    <span class="status status--warning">Pending</span>
+                                </div>
+                                <div class="achievement-details">
+                                    <p><strong>Category:</strong> Research</p>
+                                    <p><strong>Date:</strong> July 20, 2024</p>
+                                    <p><strong>Skills:</strong> Research, Data Science, Technical Writing</p>
+                                    <p><strong>Status:</strong> Awaiting faculty review</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Profile -->
+                <div id="student-profile" class="content-section">
+                    <div class="section-header">
+                        <h2>Profile</h2>
+                        <button class="btn btn--outline">Edit Profile</button>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="profile-card card">
+                            <div class="card__body">
+                                <div class="profile-header">
+                                    <div class="profile-avatar">AC</div>
+                                    <div class="profile-info">
+                                        <h3>Alex Chen</h3>
+                                        <p>3rd Year, Computer Science</p>
+                                        <p>alex.chen@vit.ac.in</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills-section">
+                            <h3>Skills Profile</h3>
+                            <div class="skills-grid">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">Machine Learning</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Data Science</span>
+                                <span class="skill-tag">Problem Solving</span>
+                                <span class="skill-tag">Research</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Portfolio -->
+                <div id="student-portfolio" class="content-section">
+                    <div class="section-header">
+                        <h2>Portfolio Generator</h2>
+                        <div class="portfolio-actions">
+                            <button class="btn btn--outline" onclick="previewPortfolio()">Preview</button>
+                            <button class="btn btn--primary" onclick="exportPortfolio()">Export PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-builder">
+                        <div class="portfolio-options card">
+                            <div class="card__body">
+                                <h3>Portfolio Settings</h3>
+                                <div class="form-group">
+                                    <label class="form-label">Portfolio Theme</label>
+                                    <select class="form-control">
+                                        <option>Professional</option>
+                                        <option>Creative</option>
+                                        <option>Academic</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Include Sections</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" checked> Personal Information</label>
+                                        <label><input type="checkbox" checked> Academic Achievements</label>
+                                        <label><input type="checkbox" checked> Skills Summary</label>
+                                        <label><input type="checkbox"> Research Experience</label>
+                                        <label><input type="checkbox"> Projects</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-preview card">
+                            <div class="card__body">
+                                <h3>Preview</h3>
+                                <div class="preview-content">
+                                    <div class="preview-header">
+                                        <h4>Alex Chen</h4>
+                                        <p>Computer Science Student | AI/ML Enthusiast</p>
+                                    </div>
+                                    <div class="preview-section">
+                                        <h5>Key Achievements</h5>
+                                        <ul>
+                                            <li>Samsung Prism 2024 Hackathon Winner</li>
+                                            <li>IEEE Conference Paper Publication</li>
+                                            <li>Dean's List - 3 Consecutive Semesters</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant -->
+                <div id="ai-assistant" class="content-section">
+                    <div class="section-header">
+                        <h2>Academic Compass AI</h2>
+                        <p>Your intelligent academic guidance assistant</p>
+                    </div>
+
+                    <div class="chat-container card">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-content">
+                                    <p>Hello Alex! I'm your Academic Compass AI assistant. I can help you with personalized recommendations, course suggestions, and career guidance based on your achievements and goals. How can I assist you today?</p>
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" class="form-control" placeholder="Type your message here...">
+                            <button class="btn btn--primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-suggestions">
+                        <h3>Quick Suggestions</h3>
+                        <div class="suggestions-list" id="quickSuggestions">
+                            <!-- Dynamic suggestions populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Faculty Dashboard -->
+    <div id="faculty-dashboard" class="page">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h2>Academic Compass</h2>
+                <span class="user-role">Faculty Portal</span>
+            </div>
+            <div class="navbar-user">
+                <span class="user-name">Dr. Sarah Johnson</span>
+                <button class="btn btn--sm btn--outline" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link active" data-section="faculty-overview">📊 Dashboard</a>
+                    <a href="#" class="nav-link" data-section="verification-queue">✓ Verification Queue</a>
+                    <a href="#" class="nav-link" data-section="student-oversight">👥 My Students</a>
+                    <a href="#" class="nav-link" data-section="ai-assistant">🤖 AI Assistant</a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <!-- Faculty Overview -->
+                <div id="faculty-overview" class="content-section active">
+                    <div class="section-header">
+                        <h2>Faculty Dashboard</h2>
+                        <p>Welcome back, Dr. Johnson</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Pending Verifications</div>
+                                <div class="stat-trend">5 urgent</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">34</div>
+                                <div class="stat-label">Students Advised</div>
+                                <div class="stat-trend">Active mentorship</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">187</div>
+                                <div class="stat-label">Verified This Month</div>
+                                <div class="stat-trend">+15% vs last month</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">At-Risk Students</div>
+                                <div class="stat-trend">Need attention</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Verification Queue -->
+                <div id="verification-queue" class="content-section">
+                    <div class="section-header">
+                        <h2>Verification Queue</h2>
+                        <div class="queue-filters">
+                            <select class="form-control">
+                                <option>All Categories</option>
+                                <option>Research</option>
+                                <option>Competition</option>
+                                <option>Leadership</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="verification-list">
+                        <div class="verification-item card">
+                            <div class="card__body">
+                                <div class="verification-header">
+                                    <div class="student-info">
+                                        <h4>Research Paper Published - IEEE Conference</h4>
+                                        <p>Submitted by: Alex Chen | Computer Science</p>
+                                        <p>Date: July 20, 2024</p>
+                                    </div>
+                                    <div class="verification-actions">
+                                        <button class="btn btn--sm btn--primary" onclick="approveSubmission()">Approve</button>
+                                        <button class="btn btn--sm btn--outline" onclick="rejectSubmission()">Reject</button>
+                                        <button class="btn btn--sm btn--outline" onclick="requestMore()">Request More Info</button>
+                                    </div>
+                                </div>
+                                <div class="verification-details">
+                                    <p><strong>Skills:</strong> Research, Data Science, Technical Writing</p>
+                                    <p><strong>Evidence:</strong> Conference acceptance letter, paper PDF</p>
+                                    <div class="evidence-files">
+                                        <span class="file-tag">📄 paper.pdf</span>
+                                        <span class="file-tag">📄 acceptance_letter.pdf</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="verification-item card">
+                            <div class="card__body">
+                                <div class="verification-header">
+                                    <div class="student-info">
+                                        <h4>Leadership Role - Student Council President</h4>
+                                        <p>Submitted by: Sarah Kim | Business Administration</p>
+                                        <p>Date: August 10, 2024</p>
+                                    </div>
+                                    <div class="verification-actions">
+                                        <button class="btn btn--sm btn--primary" onclick="approveSubmission()">Approve</button>
+                                        <button class="btn btn--sm btn--outline" onclick="rejectSubmission()">Reject</button>
+                                        <button class="btn btn--sm btn--outline" onclick="requestMore()">Request More Info</button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Oversight -->
+                <div id="student-oversight" class="content-section">
+                    <div class="section-header">
+                        <h2>My Students</h2>
+                        <p>Students under your advisory</p>
+                    </div>
+
+                    <div class="students-grid">
+                        <div class="student-card card">
+                            <div class="card__body">
+                                <div class="student-header">
+                                    <h4>Alex Chen</h4>
+                                    <span class="status status--success">Active</span>
+                                </div>
+                                <div class="student-stats">
+                                    <p><strong>Year:</strong> 3rd Year | <strong>GPA:</strong> 8.7</p>
+                                    <p><strong>Achievements:</strong> 15 | <strong>Last Activity:</strong> 2 days ago</p>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="btn btn--sm btn--outline">View Profile</button>
+                                    <button class="btn btn--sm btn--outline">Send Message</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="student-card card at-risk">
+                            <div class="card__body">
+                                <div class="student-header">
+                                    <h4>Michael Roberts</h4>
+                                    <span class="status status--warning">At Risk</span>
+                                </div>
+                                <div class="student-stats">
+                                    <p><strong>Year:</strong> 2nd Year | <strong>GPA:</strong> 6.2</p>
+                                    <p><strong>Achievements:</strong> 3 | <strong>Last Activity:</strong> 3 weeks ago</p>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="btn btn--sm btn--outline">View Profile</button>
+                                    <button class="btn btn--sm btn--primary"onclick="scheduleMeeting()">Schedule Meeting</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant -->
+                <div id="ai-assistant" class="content-section">
+                    <div class="section-header">
+                        <h2>Academic Compass AI</h2>
+                        <p>Your intelligent faculty guidance assistant</p>
+                    </div>
+
+                    <div class="chat-container card">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-content">
+                                    <p>Hello Dr. Johnson! I can help you identify at-risk students, analyze performance trends, and suggest intervention strategies. What would you like to know?</p>
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" class="form-control" placeholder="Type your message here...">
+                            <button class="btn btn--primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-suggestions">
+                        <h3>Quick Suggestions</h3>
+                        <div class="suggestions-list" id="quickSuggestions">
+                            <!-- Dynamic suggestions populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+      <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="page">
+         <nav class="navbar">
+            <div class="navbar-brand">
+                <h2>Academic Compass</h2>
+                <span class="user-role">Admin Portal</span>
+            </div>
+            <div class="navbar-user">
+                <span id="admin-user-name" class="user-name"></span>
+                <button class="btn btn--sm btn--outline" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link" data-section="admin-overview">📊 Dashboard</a>
+                    <a href="#" class="nav-link" data-section="user-management">👥 User Management</a>
+                    <a href="#" class="nav-link" data-section="system-settings">⚙️ Settings</a>
+                    <a href="#" class="nav-link" data-section="ai-assistant">🤖 AI Assistant</a>
+                </nav>
+            </aside>
+            <main class="main-content">
+                <div id="admin-overview" class="content-section">
+                    <div class="section-header">
+                        <h2>Institutional Overview</h2>
+                         <button class="btn btn--primary" onclick="generateNAACReport()">Generate NAAC Report</button>
+                    </div>
+                    <div class="stats-grid" id="admin-stats-grid"></div>
+                </div>
+                <div id="user-management" class="content-section">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <button class="btn btn--primary" onclick="showAddUser()">+ Add User</button>
+                    </div>
+                    <div class="users-list"></div>
+                </div>
+                <div id="system-settings" class="content-section">
+                    <div class="section-header">
+                        <h2>System Settings</h2>
+                    </div>
+                    <div class="settings-section card">
+                        <div class="card__body">
+                            <h3>Achievement Categories</h3>
+                            <div class="categories-list"></div>
+                            <button class="btn btn--primary btn--sm" onclick="showAddCategory()">+ Add Category</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="ai-assistant" class="content-section">
+                     <div class="section-header">
+                        <h2>Academic Compass AI</h2>
+                        <p>Your intelligent institutional guidance assistant</p>
+                    </div>
+                    <div class="chat-container card">
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" class="form-control" placeholder="Type your message here...">
+                            <button class="btn btn--primary">Send</button>
+                        </div>
+                    </div>
+                    <div class="quick-suggestions">
+                        <h3>Quick Suggestions</h3>
+                        <div class="suggestions-list"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+
+    
+    <!-- Modals -->
+    <div id="addAchievementModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Achievement</h3>
+                <button class="modal-close" onclick="closeModal('addAchievementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAchievementForm" onsubmit="event.preventDefault(); submitAchievement();">
+                    <div class="form-group">
+                        <label class="form-label">Achievement Title</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" required>
+                            <option>Academic Excellence</option>
+                            <option>Research & Publications</option>
+                            <option>Competitions</option>
+                            <option>Leadership</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Skills (comma-separated)</label>
+                        <input type="text" class="form-control" placeholder="e.g., JavaScript, Leadership">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidence (Google Drive Link)</label>
+                        <input type="url" id="achievementEvidenceLink" class="form-control" placeholder="https://docs.google.com/document/d/..." required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" onclick="closeModal('addAchievementModal')">Cancel</button>
+                <button type="submit" form="addAchievementForm" class="btn btn--primary">Submit for Verification</button>
+            </div>
+        </div>
+    
+     <div id="addUserModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm" onsubmit="event.preventDefault(); submitUser();">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="newUserName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="newUserEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select id="newUserRole" class="form-control" required>
+                            <option value="students">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admins">Admin</option>
+                        </select>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label">Department</label>
+                        <input type="text" id="newUserDepartment" class="form-control">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" onclick="closeModal('addUserModal')">Cancel</button>
+                <button type="submit" form="addUserForm" class="btn btn--primary">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addCategoryModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Category</h3>
+                <button class="modal-close" onclick="closeModal('addCategoryModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCategoryForm" onsubmit="event.preventDefault(); submitCategory();">
+                    <div class="form-group">
+                        <label class="form-label">Category Name</label>
+                        <input type="text" id="newCategoryName" class="form-control" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" onclick="closeModal('addCategoryModal')">Cancel</button>
+                <button type="submit" form="addCategoryForm" class="btn btn--primary">Add Category</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
